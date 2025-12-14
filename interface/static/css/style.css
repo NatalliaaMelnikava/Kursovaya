@@ -1,0 +1,324 @@
+/* ====== Base ====== */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* чтобы не было прокрутки */
+    background: #E6E6FA;
+    font-family: Arial, sans-serif;
+}
+
+/* ====== Layout ====== */
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* ====== Header ====== */
+.topbar {
+    padding: 10px 20px;
+    background: #6A0DAD;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ====== Body ====== */
+.content {
+    flex: 1;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ====== Board area ====== */
+.board-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* центрирование доски */
+    justify-content: center; /* центрирование доски */
+    transition: transform 0.4s ease;
+}
+
+/* ====== Chessboard ====== */
+.chessboard {
+    width: 480px;
+    height: 480px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    border: 4px solid #6A0DAD;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+.cell {
+    width: 60px;
+    height: 60px;
+    font-size: 38px;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cell.selected {
+    outline: 3px solid yellow;
+}
+
+/* ====== Chat panel ====== */
+.chat-panel {
+    width: 30%;
+    height: 100%;
+    background: white;
+    border-left: 3px solid #6A0DAD;
+    position: absolute;
+    right: -30%;
+    top: 0;
+    transition: right 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-panel.open {
+    right: 0;
+}
+
+/* chat header */
+.chat-header {
+    background: #8B5FBF;
+    color: white;
+    padding: 10px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.clear-chat-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.clear-chat-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.clear-chat-btn:active {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* messages */
+.messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* bubbles */
+.msg-user {
+    background: #E6E6FA;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin: 5px;
+    align-self: flex-end;
+}
+
+.msg-bot {
+    background: #D5C4F7;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin: 5px;
+    align-self: flex-start;
+}
+
+
+/* form */
+.chat-form {
+    display: flex;
+    padding: 10px;
+    border-top: 2px solid #8B5FBF;
+}
+
+.chat-form input {
+    flex: 1;
+    padding: 10px;
+}
+
+.send-btn {
+    background: #6A0DAD;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+}
+
+/* Footer */
+.footer {
+    padding: 8px;
+    background: #6A0DAD;
+    text-align: center;
+    color: white;
+    font-size: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+/* ---------- КНОПКА ЮЗЕРА (СЛЕВА) ---------- */
+.user-button {
+    position: fixed;
+    top: 90px;
+    left: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #8B5FBF;
+    border: 3px solid #6A0DAD;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2000;
+    transition: opacity 0.25s ease, transform 0.2s;
+}
+
+.user-button.hidden {
+    display: none !important;
+}
+
+.user-button:hover {
+    transform: scale(1.08);
+}
+
+.user-button img {
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    object-fit: cover;
+    /* filter: invert(1); */
+}
+
+
+/* ---------- БОКОВАЯ ПАНЕЛЬ СЛЕВА ---------- */
+.side-panel {
+    position: fixed;
+    top: 0;
+    left: -420px;     /* полностью спрятана */
+    width: 320px;
+    height: 100%;
+    background: #E6E6FA;
+    border-right: 3px solid #6A0DAD;
+    color: black;
+    padding: 20px;
+    z-index: 1500;
+    transition: left 0.35s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.side-panel.open {
+    left: 0;          /* полностью выехала */
+}
+
+/* Ensure the user button hides when the side panel is open (works with DOM reordering) */
+.side-panel.open ~ .user-button {
+  display: none !important;
+}
+
+
+/* ---------- АВАТАР, ИНФО ---------- */
+.user-info {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #D5C4F7;
+    border: 3px solid #6A0DAD;
+    margin: 0 auto 10px;
+}
+
+.username {
+    font-size: 22px;
+    margin-bottom: 5px;
+    color: #6A0DAD;
+}
+
+.rating {
+    font-size: 16px;
+    color: #6A0DAD;
+}
+
+
+/* ---------- КНОПКИ МЕНЮ ---------- */
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-buttons button {
+    background: #8B5FBF;
+    border: 2px solid #6A0DAD;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.menu-buttons button:hover {
+    background: #6A0DAD;
+}
+
+/* Login modal */
+.login-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.login-modal-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 320px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+.login-modal-content input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.login-modal-content .send-btn {
+  width: 100%;
+}

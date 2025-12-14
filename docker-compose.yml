@@ -1,0 +1,25 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: postgres_kursach
+    restart: always
+    environment:
+      # Задайте свои учетные данные
+      POSTGRES_USER: Natallia
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: kursach
+    ports:
+      # Проброс порта для подключения к БД с хост-машины
+      - "5433:5432"
+    volumes:
+      # Сохранение данных между перезапусками контейнера
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U Natallia -d kursach"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+

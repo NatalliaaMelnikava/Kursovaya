@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Начало — регистрация</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <main class="container" style="display:flex;align-items:center;justify-content:center;min-height:100vh;">
+    <section style="text-align:center;">
+      <h1>Вход</h1>
+      <p>Пожалуйста, введите имя пользователя и пароль для входа в систему.</p>
+      <div class="start-form" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <input id="startUsername" placeholder="Ваше имя" />
+        <input id="startPassword" placeholder="Пароль" type="password" />
+        <button id="startLoginBtn" class="send-btn" style="width:120px;">Войти</button>
+      </div>
+      <p style="margin-top:12px; font-size:12px; color:#666;">После входа вы попадёте на основную страницу приложения.</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('startLoginBtn').addEventListener('click', () => {
+      const name = (document.getElementById('startUsername')?.value || '').trim();
+      const password = (document.getElementById('startPassword')?.value || '');
+      if(!name || !password) { alert('Введите имя и пароль'); return; }
+      fetch('/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({username: name, password}) })
+        .then(r => r.json())
+        .then(d => {
+          if(d && d.success){
+            window.location.href = '/dashboard?force_login=1';
+          } else {
+            alert('Введите корректное имя');
+          }
+        });
+    });
+  </script>
+</body>
+</html>
+
+

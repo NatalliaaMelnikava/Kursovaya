@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChessCoach</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<main class="container">
+<header class="topbar">
+    <!-- <button id="userMenuBtn" class="user-btn">U</button> -->
+    <h1>ChessCoach</h1>
+    <button id="toggleAgent" class="btn">ИИ Агент</button>
+</header>
+
+
+<section class="content">
+<aside class="board-wrap" id="boardWrap">
+<div id="chessBoard" class="chessboard" aria-label="Шахматная доска"></div>
+<div class="status">
+<span id="turn">Ход: Белые</span>
+</div>
+</aside>
+
+
+<aside class="chat-panel" id="chatPanel" aria-hidden="true">
+<div class="chat-header">
+    <span>Чат</span>
+    <button id="clearChatBtn" class="clear-chat-btn" title="Очистить историю чата">🗑️</button>
+</div>
+<div id="messages" class="messages"></div>
+<form id="chatForm" class="chat-form" onsubmit="return false;">
+<input id="chatInput" type="text" placeholder="Напишите сообщение..." autocomplete="off">
+<button id="sendBtn" class="send-btn" type="submit">Отправить</button>
+</form>
+</aside>
+</section>
+
+
+<footer class="footer">
+<small>Тестовая реализация.</small>
+</footer>
+</main>
+
+
+
+<script src="/static/js/chess.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+<!-- Боковая панель справа -->
+<div id="sidePanel" class="side-panel">
+    <div class="user-info">
+        <div class="avatar"></div>
+        <div class="username" id="usernameDisplay">{{ username|default('User') }}</div>
+        <div class="rating">Рейтинг: 1500</div>
+    </div>
+
+    <div class="menu-buttons">
+        <button>Сыграть с компьютером</button>
+        <button>Сыграть с другим пользователем</button>
+        <button>Тренировка</button>
+        <button>Анализ позиции</button>
+        <button>Сканировать</button>
+  </div>
+  </div>
+  <script>window.INIT_USERNAME = "{{ username|default('') }}";</script>
+  <script>window.NEED_LOGIN = {{ need_login|tojson }};</script>  
+  <script>
+    try {
+      const params = new URLSearchParams(location.search);
+      window.FORCE_LOGIN = params.has('force_login');
+    } catch (e) {
+      window.FORCE_LOGIN = false;
+    }
+  </script>
+<!-- Кнопка пользователя (справа сверху) -->
+<div id="userButton" class="user-button">
+    <img src="/static/cat.png" alt="user" />
+</div>
+
+
+  <!-- Login modal (shown if username is not set) -->
+  <div id="loginModal" class="login-modal" style="display: {{ 'flex' if need_login else 'none' }};">
+    <div class="login-modal-content">
+      <h3>Добро пожаловать. Пожалуйста, войдите или зарегистрируйтесь</h3>
+      <input id="loginUsername" placeholder="Ваше имя" />
+      <button id="loginBtn" class="send-btn" type="button">Войти</button>
+    </div>
+  </div>
+
+</html>
